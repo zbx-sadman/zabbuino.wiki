@@ -171,7 +171,7 @@ Zabbuino - это прошивка, превращающая Arduino в устр
      zabbix_get -s 192.168.0.1 -k "sys.net.module"
      W5xxx
 
-####Команды, изменяющие системные установки
+####Команды, изменяющие системные настройки
 #####set.hostname[password, hostname]
   Параметры: _password_ - пароль, используемый для изменения свойств системы, _hostname_ - новое имя узла.
 
@@ -214,11 +214,11 @@ Zabbuino - это прошивка, превращающая Arduino в устр
      1
      zabbix_get -s 192.168.0.1 -k "set.hostname[1234,zabbuino.local.net]"
      0
-     zabbix_get -s 192.168.0.1 -k set.sysprotect[4321,0]
+     zabbix_get -s 192.168.0.1 -k "set.sysprotect[4321,0]"
      1
-     zabbix_get -s 192.168.0.1 -k set.hostname[0,zabbuino.local.net]
+     zabbix_get -s 192.168.0.1 -k "set.hostname[1234,zabbuino.local.net]"
      1
-     zabbix_get -s 172.16.100.228 -k agent.hostname
+     zabbix_get -s 192.168.0.1 -k "agent.hostname"
      zabbuino.local.net
 
 *******************************************

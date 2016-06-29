@@ -124,12 +124,13 @@ Zabbuino - это прошивка, превращающая Arduino в устр
        B00000000, // not a port
        B00000000, // not a port
        // Pins D10, D11, D12, D13 is protected by setting 2, 3, 4, 5 bits, due its used to SPI (ethernet shield)
+       // Pin D9 is used by Timer1 and can't be used for PWM (analogWrite) when system metric was gathered on Timer1 interrupt
        // Bits 6, 7 have not correspondented pins in Arduino Mini Pro / Freeduino 2009
-       B11111100, /*     PORTB        
+       B11111110, /*     PORTB        
      D13 -^    ^- D8    <- pins   */
        B00000000, /*     PORTC 
         ^-A7   ^-A0   <- pins    */
-       // Pins D0, D1 is protected by settings 0, 1 bits, due its used to RX/TX lines of UART and make it possible to  transmit data to Serial Monitor  
+       // Pins D0, D1 is protected by settings bits #0 and #1, due its used to RX/TX lines of UART and make it possible to  transmit data to Serial Monitor  
        B00000011  /*     PORTD 
         ^-D7   ^-D0   <- pins    */
 
@@ -156,7 +157,9 @@ Zabbuino - это прошивка, превращающая Arduino в устр
 - _FEATURE\_PASSWORD\_PROTECTION\_FORCE_ - активации контроля доступа к изменениям настроек системы вне зависимости от попыток его отключения при помощи команды _set.sysprotection_;
 - _FEATURE\_DEBUG\_COMMANDS\_ENABLE_ - включения команд, полезных для отладки Zabbuino: _sys.vcc*_, _sys.ram*_ и пр.;
 - _FEATURE\_DEBUG\_TO\_SERIAL_ - активации вывода отладочных сообщений в Arduino IDE Serial Monitor;
-- _GATHER\_METRIC\_USING\_TIMER\_INTERRUPT_ - назначения вызова процедуры сбора системных метрик на прерывание таймера. В противном случае сбор происходит каждый _loop()_. В первом случае метрики собираются гораздо точнее, во втором -  процессы работы сбора данных с датчиков не приостанавливаются на время сбора метрик.
+- _GATHER\_METRIC\_USING\_TIMER\_INTERRUPT_ - назначения вызова процедуры сбора системных метрик на прерывание таймера. В противном случае сбор происходит каждый _loop()_. В первом случае метрики собираются гораздо точнее, во втором -  процессы работы сбора данных с датчиков не приостанавливаются на время сбора метрик. 
+
+**Внимание!** При использовании прерывания таймера для вызова процедуры сбора системных метрик пользоваться командой _analogWrite_ применительно к PWM-пину, обслуживаемому таймером #1 (D9 для Arduino Duemilanove / Nano / Mini Pro и т.п.), настоятельно не рекомендуется. В случае необходимости получения функции PWM на указанном пине, следует использовать сбор метрик путем вызова функции актуализации в каждом loop().
 
 ##Использование
 

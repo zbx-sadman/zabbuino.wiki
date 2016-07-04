@@ -3,7 +3,7 @@
 ####Zabbix Agent
 #####agent.ping
 Options: none.
-
+а
 Returns: '1'
 
      zabbix_get -s 192.168.0.1 -k "agent.ping"
@@ -526,6 +526,22 @@ Note: Attach of interrupt occurs on first calling of the command. When command i
      zabbix_get -s 192.168.0.1 -k "extInt.count[2,0,3]"
      305
 
+####incEnc.count[terminalAPin, terminalBPin, intNumber, initialValue] 
+Options: 
+- _terminalAPin_ - the pin number that linked to an encoder terminal and linked to external interrupt;
+- _terminalBPin_ - the pin number that linked to other encoder terminal. It can be any Digital;
+- _intNumber_ - interrupt number. Refer to [AttachInterrupt](www.arduino.cc/en/Reference/AttachInterrupt) for more information;
+- _initialValue_ - the number to count begin.
+
+Returns: the value of counter, that changed by incremental encoder.
+
+Note: value of _intNumber_ option presently not used (_intPin_ defines interrupt number) and reserved for future.
+
+Note: Attach of interrupt, that linked to pin where encoder connected, occurs on first calling of the command. The value of the counter increased or decreased by the encoder knob rotation.
+
+     zabbix_get -s 192.168.0.1 -k "incEnc.count[2, 5, 0, 1024]"
+     999
+
 ####Actuators and indicators
 #####portWrite[port, value]
 Options: 
@@ -552,24 +568,24 @@ Options:
 - _intensity_ - display luminosity intensity (0..15);
 - _value_ - the data to push on display.
 
-Action: устанавливается соответствующее параметру value состояние элементов индикатора, подключенного к МС MAX7219.
+Action: the state of indicator's leds that connected to the MAX7219 is change as _value_ options define.
 
 Returns: on success - '1', on fail - '0'. 
 
-Note: на текущий момент команда оптимизирована для применения с одной светодиодной матрицей 8x8, подключенной к контроллеру MAX7219. Команда не производит очистку не затронутых значением _value_ элементов индикатора. Параметр _value_ должен быть задан в шестнадцатеричной форме (с префиксом _0x_), его длина ограничена размером внутреннего буфера. Состояние OUTPUT для пинов управления должно быть задано в коде скетча. Если пины защищены, вызова соответствующих функций не происходит.
+Note: the command currently optimized for use with a LED matrix 8x8, connected to the MAX7219 controller. The command does not make clear the indicator's elements that not affected by the _value_ option. _Value_ option must be specified in the hexadecimal (prefixed with _0x_), its length is limited by the size of the internal buffer. Pins OUTPUT mode must be set in _port\_mode_ array. Nothing happens If pins is protected (refer to _port\_protect_ array).
 
-Строки матрицы заполняются последовательно, используя значения из value (например: 0x6666001818817E00) следующим образом: 
+The rows of the led matrix are filled sequentially using _value_ (for example: 0x6666001818817E00) as follows:
 
-     Строка 1  =>  0x66  =>  B01100110  =>  - + + - - + + -
-     Строка 2  =>  0x66  =>  B01100110  =>  - + + - - + + - 
-     Строка 3  =>  0x00  =>  B00000000  =>  - - - - - - - -
-     Строка 4  =>  0x18  =>  B00011000  =>  - - - + + - - -
-     Строка 5  =>  0x18  =>  B00011000  =>  - - - + + - - -
-     Строка 6  =>  0x81  =>  B10000001  =>  + - - - - - - +
-     Строка 7  =>  0x7E  =>  B01111110  =>  - + + + + + + -
-     Строка 8  =>  0x00  =>  B00000000  =>  - - - - - - - -
+     Row 1  =>  0x66  =>  B01100110  =>  - + + - - + + -
+     Row 2  =>  0x66  =>  B01100110  =>  - + + - - + + - 
+     Row 3  =>  0x00  =>  B00000000  =>  - - - - - - - -
+     Row 4  =>  0x18  =>  B00011000  =>  - - - + + - - -
+     Row 5  =>  0x18  =>  B00011000  =>  - - - + + - - -
+     Row 6  =>  0x81  =>  B10000001  =>  + - - - - - - +
+     Row 7  =>  0x7E  =>  B01111110  =>  - + + + + + + -
+     Row 8  =>  0x00  =>  B00000000  =>  - - - - - - - -
 
-Пример запроса:
+Example:
 
      zabbix_get -s 192.168.0.1 -k "max7219.write[5,6,7,1,0x6666001818817E00]"
      1

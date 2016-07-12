@@ -21,7 +21,7 @@ Zabbuino - это прошивка, превращающая Arduino в устр
 Пример подключения периферийных устройств к Zabbuino с Ethernet Shield. 
 ![Zabbuino: пример присоединения датчиков](https://cloud.githubusercontent.com/assets/12827470/16515397/6ce09a76-3f7a-11e6-89a8-88ed84f41e0a.png)
 
-##Системные требования![](https://github.com/zbx-sadman/Zabbuino/blob/master/images/Zabbuino_sh.png?raw=true)
+##Системные требования
 
 Сразу стоит отметить, что исходный код Zabbuino написан для применения с микроконтроллерами семейства AVR и под иные, встречающиеся в в платах Arduino архитектуры (ARM, ARC, x86 и т.п.) не адаптировался.
 

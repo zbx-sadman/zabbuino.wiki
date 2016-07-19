@@ -4,7 +4,7 @@
 
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения  |
 |---------------------------------------|-----------------------|-------------- |--------------------|
-| MCU                                   | Arduino Nano          |       1 шт    |                    |
+| MCU                                   | Arduino Nano (Optiboot loader)         |       1 шт    |                    |
 | Network module                        | ENC28J60              |       1 шт    |                    |
 | LCD                                   | 1602                  |       1 шт    |                    |
 | I2C expander                          | PCF8574-based         |       1 шт    | пины I2C           |
@@ -18,7 +18,9 @@
 | R2                                    | 1кОм                  |       1 шт    |                    |
 | R3                                    | 10кОм                 |       1 шт    |                    |
 
-![zabbuino_user_cases_01](https://cloud.githubusercontent.com/assets/12827470/16945482/eb0063f0-4dad-11e6-8b61-3f9c495cf2a6.png)
+![Zabbuino user case 01](https://cloud.githubusercontent.com/assets/12827470/16946929/beef09fe-4db4-11e6-9a37-2a793beef285.png)
+
+Обратите внимание, что в данном случае рекомендовано использование для Arduino Nano загрузчика Optiboot. В противном случае прошивка может оказаться слишком большой для загрузки в микроконтроллер.
 
 ###Используемые команды
 

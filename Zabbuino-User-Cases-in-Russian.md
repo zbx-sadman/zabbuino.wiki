@@ -1,22 +1,65 @@
 #Сценарии использования
 
-###Мониторинг небольшого помещения с информационным табло
+##Мониторинг небольшого помещения с применением информационного табло
+
+|          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения  |
+|---------------------------------------|-----------------------|-------------- |--------------------|
+| MCU                                   | Arduino Nano          |       1 шт    |                    |
+| Network module                        | ENC28J60              |       1 шт    |                    |
+| LCD                                   | 1602                  |       1 шт    |                    |
+| I2C expander                          | PCF8574-based         |       1 шт    | пины I2C           |
+| Combined humidity and pressure sensor | BME280                |       1 шт    | пины I2C           |
+| Ambient light sensor                  | BH1750                |       1 шт    | пины I2C           |
+| PIR sensor                            | HC-SR501              |       1 шт    | цифровой пин D2    |
+| Entry door switch                     | magnetic/reed switch or similar  |       1 шт    | цифровой пин D3             |
+| Local termometers                     | DS18B20 (1-Wire)      | произвольно   | цифровой пин D7    |
+| State LED                             | 3mm Red LED           |       1 шт    | цифровой пин D9    |
+| R1                                    | 4,7кОм                |       1 шт    |                    |
+| R2                                    | 1кОм                  |       1 шт    |                    |
+| R3                                    | 10кОм                 |       1 шт    |                    |
+
 ![zabbuino_user_cases_01](https://cloud.githubusercontent.com/assets/12827470/16945482/eb0063f0-4dad-11e6-8b61-3f9c495cf2a6.png)
 
-|          Деталь                       |     Модель/номинал    |   Количество  |
-|---------------------------------------|---------------|-------------- |
-| MCU                                   | Arduino Nano  |       1 шт    |
-| Network module                        | ENC28J60      |       1 шт    |
-| LCD                                   | 1602          |       1 шт    |
-| I2C expander                          | PCF8574-based |       1 шт    |
-| Combined humidity and pressure sensor | BME280        |       1 шт    |
-| Ambient light sensor                  | BH1750        |       1 шт    |
-| PIR sensor                            | HC-SR501      |       1 шт    |
-| State LED                             | 3mm Red LED   |       1 шт    |
-| Entry door switch                     | magnetic/reed switch or similar  |       1 шт    |
-| Local termometers                     | DS18B20       | произвольно   |
-| R1                                    | 4,7кОм        |       1 шт    |
-| R2                                    | 1кОм          |       1 шт    |
-| R3                                    | 10кОм         |       1 шт    |
+###Используемые команды
+
+Узнать адреса термометров 1-Wire, расположенных в некоторых точках наблюдения
+
+     zabbix_get -s 192.168.0.1 -k "OW.scan[7]"
+
+Получить температуру в определенной точке
+
+     zabbix_get -s 192.168.0.1 -k "DS18x20.Temperature[7,9,0x284bd6d4010000f5]"
+
+Получить температуру окружающей среды
+
+     zabbix_get -s 192.168.0.1 -k "BMP.Temperature[18,19,0x76]"
+
+Получить величину атмосферного давления
+
+     zabbix_get -s 192.168.0.1 -k "BMP.Pressure[18,19,0x76]"
+
+Получить относительную влажность в помещении
+
+     zabbix_get -s 192.168.0.1 -k "BME.Humidity[18,19,0x76]"
+
+Получить величину освещенности помещения
+
+     zabbix_get -s 192.168.0.1 -k "BH1750.light[18,19,0x23,0x10]"
+
+Получить количество срабатываний PIR-сенсора
+
+     zabbix_get -s 192.168.0.1 -k "extInt.count[2,0,3]"
+
+Получить количество срабатываний магнитного датчика на входной двери
+
+     zabbix_get -s 192.168.0.1 -k "extInt.count[3,1,3]"
+
+Вывести на экран слово "Hello"
+
+     zabbix_get -s 192.168.0.1 -k "PCF8574.LCDPrint[18,19,0x27,1,1602,0x01 48 65 6c 6c 6f]"
+
+
+
+
 
 

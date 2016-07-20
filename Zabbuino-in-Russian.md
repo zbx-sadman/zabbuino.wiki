@@ -145,7 +145,7 @@ Zabbuino - это прошивка, превращающая Arduino в устр
 - _FEATURE\_NET_DHCP\_ENABLE_ - поддержки протокола DHCP;
 - _FEATURE\_NET_DHCP\_FORCE_ - активации протокола DHCP вне зависимости от производимых при помощи команды _set.network_ изменений в сетевых настройках или настроек по умолчанию;
 - _FEATURE\_TONE\_ENABLE_ - использования команд _tone_, _noTone_;
-- _FEATURE\_TONE\_ENABLE_ - использования команд _randomSeed_, _random_;
+- _FEATURE\_RANDOM\_ENABLE_ - использования команд _randomSeed_, _random_;
 - _FEATURE\_SHIFTOUT\_ENABLE_ - использования команды shiftOut;
 - _FEATURE\_EXTERNAL\_INTERRUPT\_ENABLE_ - использования команд _extInt.*_;
 - _FEATURE\_OW\_ENABLE_ - включения поддержки шины 1-Wire и активации команды _OW.scan_;

@@ -26,6 +26,9 @@
 
 Вывод информации на табло может быть произведен, например, с помощью периодически запускаемого через _cron_ сценария perl [sendTriggersReportToZabbuinosLCD.pl](https://raw.githubusercontent.com/zbx-sadman/Zabbuino/master/v1.0.0_pre-release/examples/sendTriggersReportToZabbuinosLCD.pl) (необходимо в исходном коде произвести изменение учетных данных для доступа к Zabbix API).
 
+![Triggers report on Zabbuino's LCD](https://cloud.githubusercontent.com/assets/12827470/16979153/3b442d1e-4e68-11e6-8681-cce214790d00.jpg)
+
+
 ###Используемые команды
 
 Узнать адреса термометров 1-Wire, расположенных в некоторых точках наблюдения

@@ -1,20 +1,25 @@
+##Содержание
+- Мониторинг небольшого помещения с применением информационного табло;
+- Событийный оповещатель.
+
+
 ##Мониторинг небольшого помещения с применением информационного табло
 ###Необходимое оборудование
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения  |
 |---------------------------------------|-----------------------|-------------- |--------------------|
-| MCU                                   | Arduino Nano (Optiboot loader)         |       1 шт    |                    |
-| Network module                        | ENC28J60              |       1 шт    |                    |
-| LCD                                   | 1602                  |       1 шт    |                    |
-| I2C expander                          | PCF8574-based         |       1 шт    | пины I2C           |
-| Combined humidity and pressure sensor | BME280                |       1 шт    | пины I2C           |
-| Ambient light sensor                  | BH1750                |       1 шт    | пины I2C           |
-| PIR sensor                            | HC-SR501              |       1 шт    | цифровой пин D2    |
-| Entry door switch                     | magnetic/reed switch or similar  |       1 шт    | цифровой пин D3             |
-| Local termometers                     | DS18B20 (1-Wire)      | произвольно   | цифровой пин D7    |
-| State LED                             | 3mm Red LED           |       1 шт    | цифровой пин D9    |
-| R1                                    | 4,7кОм                |       1 шт    |                    |
-| R2                                    | 1кОм                  |       1 шт    |                    |
-| R3                                    | 10кОм                 |       1 шт    |                    |
+| MCU                                   | Arduino Nano (Optiboot loader)         |       1pcs    |                    |
+| Network module                        | ENC28J60              |       1pcs    |                    |
+| LCD                                   | 1602                  |       1pcs    |                    |
+| I2C expander                          | PCF8574-based         |       1pcs    | I2C pins           |
+| Combined humidity and pressure sensor | BME280                |       1pcs    | I2C pins          |
+| Ambient light sensor                  | BH1750                |       1pcs    | I2C pins          |
+| PIR sensor                            | HC-SR501              |       1pcs    | D2 pin    |
+| Entry door switch                     | magnetic/reed switch or similar  |       1pcs    | D3 pin             |
+| Local termometers                     | DS18B20 (1-Wire)      | произвольно   | D7 pin    |
+| State LED                             | 3mm Red LED           |       1pcs    | D9 pin    |
+| R1                                    | 4,7K ohm              |       1pcs    |                    |
+| R2                                    | 1K ohm                |       1pcs    |                    |
+| R3                                    | 10K ohm               |       1pcs    |                    |
 
 ###Соединение
 
@@ -78,14 +83,14 @@
 ###Необходимое оборудование
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения  |
 |---------------------------------------|-----------------------|-------------- |--------------------|
-| MCU                                   | Arduino Nano (Optiboot loader)         |       1 шт    |                    |
-| Network module                        | ENC28J60              |       1 шт    |                    |
-| I2C expander                          | PCF8574-based         |       1 шт    | пины I2C           |
-| Buzzer                                | Just piezo speaker    |       1 шт    | цифровой пин D5    |
-| State LED                             | 3mm Red LED           |       1 шт    | цифровой пин D9    |
-| Event LEDs                            | 3mm Multicolored LED  |       8 шт    |                    |
-| R1-R8                                 | 330 Ом или более      |       8 шт    |                    |
-| R2                                    | 1кОм                  |       1 шт    |                    |
+| MCU                                   | Arduino Nano (Optiboot loader)         |       1pcs    |                    |
+| Network module                        | ENC28J60              |       1pcs    |                    |
+| I2C expander                          | PCF8574-based         |       1pcs    | I2C pins           |
+| Buzzer                                | Just piezo speaker    |       1pcs    | D5 pin             |
+| State LED                             | 3mm Red LED           |       1pcs    | D9 pin             |
+| Event LEDs                            | 3mm Multicolored LED  |       8pcs    |                    |
+| R1-R8                                 | at least 330 ohm      |       8pcs    |                    |
+| R2                                    | 1K ohm                |       1pcs    |                    |
 
 ###Соединение
 

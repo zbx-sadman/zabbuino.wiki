@@ -92,15 +92,16 @@
 | MCU                                   | Arduino Nano (Optiboot loader)         |       1pcs    |  MISO, MOSI, SCK, SS pins |
 | Network module                        | ENC28J60              |       1pcs    |                    |
 | I2C expander                          | PCF8574-based         |       1pcs    | I2C pins           |
+| Relay module                          | KY-019 relay module   |       1pcs    | D5 pin             |
 | Buzzer                                | Just piezo speaker    |       1pcs    | D5 pin             |
 | State LED                             | 3mm Red LED           |       1pcs    | D9 pin             |
-| Event LEDs                            | 3mm Multicolored LED  |       8pcs    |                    |
-| R1-R8                                 | at least 330 ohm      |       8pcs    |                    |
-| R2                                    | 1K ohm                |       1pcs    |                    |
+| Event LEDs                            | 3mm Multicolored LED  |       7pcs    |                    |
+| R1-R7                                 | at least 330 ohm      |       7pcs    |                    |
+| R8                                    | 1K ohm                |       1pcs    |                    |
 
 ###Соединение
 
-![Zabbuino user case 02](https://cloud.githubusercontent.com/assets/12827470/16987299/25d35b22-4e94-11e6-96c7-79e444c6a5b8.png)
+![Zabbuino user case 02](https://cloud.githubusercontent.com/assets/12827470/17017028/5512ab3a-4f3a-11e6-89db-cb830c065e0a.png)
 
 ###Примечания
 
@@ -108,7 +109,11 @@
 
 ###Используемые команды
 
-Включить светодиод "Zabbix server works", подключенный к выходу P7 расширителя I2C
+Включить светодиод "Zabbix server works", подключенный к выходу P6 расширителя I2C
+
+     zabbix_get -s 192.168.0.1 -k "I2C.BitWrite[18,19,0x20,,6,1]"
+
+Активировать релейный модуль, подключенный к выходу P7 расширителя I2C
 
      zabbix_get -s 192.168.0.1 -k "I2C.BitWrite[18,19,0x20,,7,1]"
 

@@ -14,7 +14,7 @@
 ###Необходимое оборудование
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения к микроконтроллеру |
 |---------------------------------------|-----------------------|-------------- |--------------------|
-| MCU                                   | Arduino Nano (Optiboot loader) | 1pcs |                    |
+| MCU                                   | Arduino Nano 3.0 (Optiboot loader) | 1pcs |                    |
 | Network module                        | ENC28J60              |       1pcs    | MISO, MOSI, SCK, SS pins |
 | LCD                                   | 1602                  |       1pcs    |                    |
 | I2C expander                          | PCF8574-based         |       1pcs    | I2C pins           |
@@ -89,7 +89,7 @@
 ###Необходимое оборудование
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения к микроконтроллеру |
 |---------------------------------------|-----------------------|-------------- |--------------------|
-| MCU                                   | Arduino Nano          |       1pcs    |                    |
+| MCU                                   | Arduino Nano 3.0      |       1pcs    |                    |
 | Network module                        | ENC28J60              |       1pcs    | MISO, MOSI, SCK, SS pins |
 | I2C expander                          | PCF8574-based         |       1pcs    | I2C pins           |
 | Relay module                          | KY-019 relay module   |       1pcs    | D5 pin             |
@@ -130,7 +130,7 @@
 ###Необходимое оборудование
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения к микроконтроллеру |
 |---------------------------------------|-----------------------|-------------- |--------------------|
-| MCU                                   | Arduino Nano          |       1pcs    |                    |
+| MCU                                   | Arduino Nano 3.0      |       1pcs    |                    |
 | Network module                        | ENC28J60              |       1pcs    | MISO, MOSI, SCK, SS pins |
 | Ambient light sensor                  | BH1750                |       1pcs    | I2C pins           |
 | Soil moisture sensor                  | Set of YL-69 & YL-38  |       3pcs    | A0, A1, A2, D5, D6, D7 |

@@ -13,16 +13,16 @@
 ###Необходимое оборудование
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения к микроконтроллеру |
 |---------------------------------------|-----------------------|-------------- |--------------------|
-| MCU                                   | Arduino Nano (Optiboot loader)         |       1pcs    |  MISO, MOSI, SCK, SS pins |
-| Network module                        | ENC28J60              |       1pcs    |                    |
+| MCU                                   | Arduino Nano (Optiboot loader) | 1pcs |                    |
+| Network module                        | ENC28J60              |       1pcs    | MISO, MOSI, SCK, SS pins |
 | LCD                                   | 1602                  |       1pcs    |                    |
 | I2C expander                          | PCF8574-based         |       1pcs    | I2C pins           |
-| Combined humidity and pressure sensor | BME280                |       1pcs    | I2C pins          |
-| Ambient light sensor                  | BH1750                |       1pcs    | I2C pins          |
-| PIR sensor                            | HC-SR501              |       1pcs    | D2 pin    |
-| Entry door switch                     | magnetic/reed switch or similar  |       1pcs    | D3 pin             |
-| Local termometers                     | DS18B20 (1-Wire)      | произвольно   | D7 pin    |
-| State LED                             | 3mm Red LED           |       1pcs    | D9 pin    |
+| Combined humidity and pressure sensor | BME280                |       1pcs    | I2C pins           |
+| Ambient light sensor                  | BH1750                |       1pcs    | I2C pins           |
+| PIR sensor                            | HC-SR501              |       1pcs    | D2 pin             |
+| Entry door switch                     | magnetic/reed switch or similar | 1pcs| D3 pin             |
+| Local termometers                     | DS18B20 (1-Wire)      | произвольно   | D7 pin             |
+| State LED                             | 3mm Red LED           |       1pcs    | D9 pin             |
 | R1                                    | 4,7K ohm              |       1pcs    |                    |
 | R2                                    | 1K ohm                |       1pcs    |                    |
 | R3                                    | 10K ohm               |       1pcs    |                    |
@@ -84,13 +84,12 @@
 
      zabbix_get -s 192.168.0.1 -k "PCF8574.LCDPrint[18,19,0x27,1,1602,0x01 48 65 6c 6c 6f]"
 
-
 ##Событийный оповещатель
 ###Необходимое оборудование
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения к микроконтроллеру |
 |---------------------------------------|-----------------------|-------------- |--------------------|
-| MCU                                   | Arduino Nano (Optiboot loader)         |       1pcs    |  MISO, MOSI, SCK, SS pins |
-| Network module                        | ENC28J60              |       1pcs    |                    |
+| MCU                                   | Arduino Nano          |       1pcs    |                    |
+| Network module                        | ENC28J60              |       1pcs    | MISO, MOSI, SCK, SS pins |
 | I2C expander                          | PCF8574-based         |       1pcs    | I2C pins           |
 | Relay module                          | KY-019 relay module   |       1pcs    | D5 pin             |
 | Buzzer                                | Just piezo speaker    |       1pcs    | D5 pin             |
@@ -125,3 +124,37 @@
 
      zabbix_get -s 192.168.0.1 -k "tone[5,11000,6]"
 
+
+## ???
+###Необходимое оборудование
+|          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения к микроконтроллеру |
+|---------------------------------------|-----------------------|-------------- |--------------------|
+| MCU                                   | Arduino Nano          |       1pcs    |                    |
+| Network module                        | ENC28J60              |       1pcs    | MISO, MOSI, SCK, SS pins |
+| Ambient light sensor                  | BH1750                |       1pcs    | I2C pins           |
+| Soil moisture sensor                  | Set of YL-69 & YL-38  |       3pcs    | A0, A1, A2, D5, D6, D7 |
+| State LED                             | 3mm Red LED           |       1pcs    | D9 pin             |
+| R1                                    | 1K ohm                |       1pcs    |                    |
+
+###Соединение
+
+![Zabbuino user case 02](https://cloud.githubusercontent.com/assets/12827470/17018350/052cb5b0-4f40-11e6-820f-601d3c3a2920.png)
+
+###Примечания
+Погружаемые контактные щупы массово продаваемые на площадках Aliexpress, Dealextreme, Taobao и т.п. не имеют защитного покрытия и быстро выходят из строя. Для долговременных проектов стоит обратить внимание на щупы с покрытием из иммерсионного золота, например - [SparkFun Soil Moisture Sensor](https://www.sparkfun.com/products/13322).
+
+При подключении цифровых выходов датчиков к цифровым входам микроконтроллера обнаружение минимально приемлемого уровня влажности почвы становится проще, но использование аналоговой части позволит следить за динамикой потребления влаги.
+
+###Используемые команды
+
+Получить значение влажности почвы, фиксируемый сенсором, подключенным к пину A0
+
+     zabbix_get -s 192.168.0.1 -k "analogRead[14]"
+
+Узнать, достигнут ли минимально приемлемый уровень влажности почвы, зафиксированный сенсором, подключенным к пину D5
+
+     zabbix_get -s 192.168.0.1 -k "digitalRead[5]"
+
+Получить величину освещенности помещения
+
+     zabbix_get -s 192.168.0.1 -k "BH1750.light[18,19,0x23,0x10]"

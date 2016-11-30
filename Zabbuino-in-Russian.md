@@ -1067,7 +1067,7 @@ Number of HEX groups is equal to number of leds in stripe. 8 leds bar example: z
 Примечание: команды протокола APC SmartUPS могут быть найдены на странице [networkupstools - APC’s smart protocol](http://networkupstools.org/protocols/apcsmart.html). Допускается использование шестнадцатеричной формы (с префиксом _0x_) для параметра _command_. 
 
      zabbix_get -s 192.168.0.1 -k "ups.apcsmart[2,3,0x6E]"
-     ....
+     AS0607112014
      **возвращается серийный номер APC SmartUPS**
  
 #####pzem004.voltage[rxPin, txPin]

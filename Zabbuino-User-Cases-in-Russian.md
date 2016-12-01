@@ -17,7 +17,7 @@
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения к микроконтроллеру |
 |---------------------------------------|-----------------------|-------------- |--------------------|
 | MCU                                   | Arduino Nano 3.0 (Optiboot loader) | 1pcs |                    |
-| Network module                        | ENC28J60              |       1pcs    | MISO, MOSI, SCK, SS pins |
+| Network module                        | ENC28J60 / W5100      |       1pcs    | MISO, MOSI, SCK, SS pins |
 | LCD                                   | 1602                  |       1pcs    |                    |
 | I2C expander                          | PCF8574-based         |       1pcs    | I2C pins           |
 | Combined humidity and pressure sensor | BME280                |       1pcs    | I2C pins           |
@@ -92,7 +92,7 @@
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения к микроконтроллеру |
 |---------------------------------------|-----------------------|-------------- |--------------------|
 | MCU                                   | Arduino Nano 3.0      |       1pcs    |                    |
-| Network module                        | ENC28J60              |       1pcs    | MISO, MOSI, SCK, SS pins |
+| Network module                        | ENC28J60 / W5100      |       1pcs    | MISO, MOSI, SCK, SS pins |
 | I2C expander                          | PCF8574-based         |       1pcs    | I2C pins           |
 | Relay module                          | KY-019 relay module   |       1pcs    | D5 pin             |
 | Buzzer                                | Just piezo speaker    |       1pcs    | D5 pin             |
@@ -133,13 +133,13 @@
 |          Деталь                       |     Модель/номинал     |   Количество  | Точка подключения к микроконтроллеру |
 |---------------------------------------|------------------------|-------------- |--------------------|
 | MCU                                   | Arduino Mini Pro (Atmega328) | 1pcs    |                    |
-| Network module                        | ENC28J60               |       1pcs    | MISO, MOSI, SCK, SS pins |
+| Network module                        | ENC28J60 / W5100      |       1pcs    | MISO, MOSI, SCK, SS pins |
 | Buzzer                                | Just piezo speaker     |       1pcs    | D3 pin             |
 | Local termometers                     | DS18B20 (1-Wire)       |       2pcs    | D4 pin             |
 | State LED                             | Square green LED       |       1pcs    | D9 pin             |
 | LED Matrix module                     | MAX7219 8x8 Led module |       1pcs    | D7, D5, D6 pins    |
-| R1 (DS18B20 resistor)                 | 5,1K ohm               |       7pcs    |                    |
-| R2                                    | 1K ohm                 |       1pcs    |                    |
+| R1 (DS18B20's pull-up resistor)       | 5,1K ohm               |       7pcs    |                    |
+| R2 (State LED's resistor)             | 1K ohm                 |       1pcs    |                    |
 
 ###Соединение
 
@@ -174,7 +174,7 @@
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения к микроконтроллеру |
 |---------------------------------------|-----------------------|-------------- |--------------------|
 | MCU                                   | Arduino Nano 3.0      |       1pcs    |                    |
-| Network module                        | ENC28J60              |       1pcs    | MISO, MOSI, SCK, SS pins |
+| Network module                        | ENC28J60 / W5100      |       1pcs    | MISO, MOSI, SCK, SS pins |
 | Ambient light sensor                  | BH1750                |       1pcs    | I2C pins           |
 | Soil moisture sensor                  | Set of YL-69 & YL-38  |       3pcs    | A0, A1, A2, D5, D6, D7 |
 | State LED                             | 3mm Red LED           |       1pcs    | D9 pin             |
@@ -208,19 +208,33 @@
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения к микроконтроллеру |
 |---------------------------------------|-----------------------|-------------- |--------------------|
 | MCU                                   | Arduino Nano 3.0      |       1pcs    |                    |
-| Network module                        | ENC28J60              |       1pcs    | MISO, MOSI, SCK, SS pins |
+| Network module                        | ENC28J60 / W5100      |       1pcs    | MISO, MOSI, SCK, SS pins |
 | RS-232 to UART convertor module       | MAX232 IC based       |       1pcs    | D2, D3 pins        |
 | State LED                             | 3mm Red LED           |       1pcs    | D9 pin             |
-| R1                                    | 1K ohm                |       1pcs    |                    |
+| R1 (State LED's resistor)             | 1K ohm                |       1pcs    |                    |
 
 ###Соединение
 
-![Zabbuino user case 02](https://cloud.githubusercontent.com/assets/12827470/17018350/052cb5b0-4f40-11e6-820f-601d3c3a2920.png)
+[нужно сделать фото]
 
 ###Примечания
-Погружаемые контактные щупы массово продаваемые на площадках Aliexpress, Dealextreme, Taobao и т.п. не имеют защитного покрытия и быстро выходят из строя. Для долговременных проектов стоит обратить внимание на щупы с покрытием из иммерсионного золота, например - [SparkFun Soil Moisture Sensor](https://www.sparkfun.com/products/13322).
+Подключение выводов RX и TX выхода UART преобразователя интерфейса RS-232 допустимо к любым свободным пинам микроконтроллера.
 
-При подключении цифровых выходов датчиков к цифровым входам микроконтроллера обнаружение минимально приемлемого уровня влажности почвы становится проще, но использование аналоговой части позволит следить за динамикой потребления влаги.
+Блок бесперебойного питания APC SmartUPS должен подключаться к преобразователю интерфейса RS-232 через фирменный кабель или его аналог по причине нестандартной разводку. Кабели со стандартной разводкой работать не будут.
+
+Описание команд доступно на странице [networkupstools - APC’s smart protocol] http://networkupstools.org/protocols/apcsmart.html).
 
 ###Используемые команды
+
+Получить уровень заряда батареи  (команда "f")
+
+     zabbix_get -s 192.168.0.1 -k "ups.apcsmart[2,3,0x66]"
+
+Получить напряжение сети на входе UPS (команда "L")
+
+     zabbix_get -s 192.168.0.1 -k "ups.apcsmart[2,3,0x4C]"
+
+Немедленно выключить блок бесперебойного питания (команда "Z")
+
+     zabbix_get -s 192.168.0.1 -k "ups.apcsmart[2,3,0x5A]"
 

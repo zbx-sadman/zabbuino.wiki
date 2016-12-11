@@ -18,7 +18,7 @@
 Zabbuino - это прошивка, превращающая Arduino в устройство, работающее по протоколу Zabbix (v1.x, v2.x, v.3.x без шифрования). С его помощью Zabbix-сервер через сеть Ethernet может общаться с окружающим миром, используя оборудование (датчики, индикаторы, исполнительные и самостоятельные устройства), которое возможно присоединить к Arduino.
 
 ![Zabbuino: напряжение питания микроконтроллера](https://cloud.githubusercontent.com/assets/12827470/20748071/cdd2f7d4-b6fd-11e6-9b4b-bf4aa831c76e.png)
-![Zabbuino: статистика, снимаемая с Peacefair PZEM-004](https://cloud.githubusercontent.com/assets/12827470/20748072/d31e080a-b6fd-11e6-8d61-5de00f485e4f.png)
+![Zabbuino: статистика, снимаемая с Peacefair PZEM-004](https://cloud.githubusercontent.com/assets/12827470/21081068/cbb6056a-bfcf-11e6-8f70-583f66e02d36.png)
 
 Пример подключения периферийных устройств к Zabbuino, укомплектованного Ethernet Shield. 
 

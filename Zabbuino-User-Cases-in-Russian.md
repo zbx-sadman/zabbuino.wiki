@@ -182,7 +182,7 @@
 | R1                                    | 1K ohm                |       1pcs    |                    |
 
 ###Соединение
-![Zabbuino user case 02](https://cloud.githubusercontent.com/assets/12827470/17018350/052cb5b0-4f40-11e6-820f-601d3c3a2920.png)
+![Zabbuino user case 03](https://cloud.githubusercontent.com/assets/12827470/17018350/052cb5b0-4f40-11e6-820f-601d3c3a2920.png)
 
 ###Примечания
 Погружаемые контактные щупы массово продаваемые на площадках Aliexpress, Dealextreme, Taobao и т.п. не имеют защитного покрытия и быстро выходят из строя. Для долговременных проектов стоит обратить внимание на щупы с покрытием из иммерсионного золота, например - [SparkFun Soil Moisture Sensor](https://www.sparkfun.com/products/13322).
@@ -211,13 +211,13 @@
 |---------------------------------------|-----------------------|-------------- |--------------------|
 | MCU                                   | Arduino Nano 3.0      |       1pcs    |                    |
 | Network module                        | ENC28J60 / W5100      |       1pcs    | MISO, MOSI, SCK, SS pins |
-| RS-232 to UART convertor module       | MAX232 IC based       |       1pcs    | D2, D3 pins        |
+| RS-232 to UART convertor module       | MAX232 IC based       |       1pcs    | A2 (16), A3 (17) pins        |
 | State LED                             | 3mm Red LED           |       1pcs    | D9 pin             |
 | R1 (State LED's resistor)             | 1K ohm                |       1pcs    |                    |
 
 ###Соединение
 
-[нужно сделать фото]
+![Zabbuino user case 05](https://cloud.githubusercontent.com/assets/12827470/21483526/987eda8e-cb94-11e6-8d99-dd219a75ae82.png)
 
 ###Примечания
 Подключение выводов RX и TX выхода UART преобразователя интерфейса RS-232 допустимо к любым свободным пинам микроконтроллера.
@@ -230,13 +230,13 @@
 
 Получить уровень заряда батареи  (команда "f")
 
-     zabbix_get -s 192.168.0.1 -k "ups.apcsmart[2,3,0x66]"
+     zabbix_get -s 192.168.0.1 -k "ups.apcsmart[16,17,0x66]"
 
 Получить напряжение сети на входе UPS (команда "L")
 
-     zabbix_get -s 192.168.0.1 -k "ups.apcsmart[2,3,0x4C]"
+     zabbix_get -s 192.168.0.1 -k "ups.apcsmart[16,17,0x4C]"
 
 Немедленно выключить блок бесперебойного питания (команда "Z")
 
-     zabbix_get -s 192.168.0.1 -k "ups.apcsmart[2,3,0x5A]"
+     zabbix_get -s 192.168.0.1 -k "ups.apcsmart[16,17,0x5A]"
 

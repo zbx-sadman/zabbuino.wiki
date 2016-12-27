@@ -144,7 +144,7 @@
 
 ###Соединение
 
-###Примечания
+###Прототип изделия
 Информационный блок в интерфейсе Zabbix
 ![Zabbuino user case 02 version 2](https://cloud.githubusercontent.com/assets/12827470/17803967/264108ea-6602-11e6-91e4-9bace96f704c.png)
 
@@ -154,6 +154,7 @@
 "Начинка" прототипа cобытийного оповещателя №2
 ![Zabbuino user case 02 version 2](https://cloud.githubusercontent.com/assets/12827470/17803975/2acb9484-6602-11e6-8f9c-575a255bf529.jpg)
 
+###Примечания
 Вывод информации светодиодную матрицу может быть произведен, например, с помощью периодически запускаемого через _cron_ сценария perl [sendActiveTriggersBarChartToZabbuino.pl](https://raw.githubusercontent.com/zbx-sadman/Zabbuino/master/examples/sendActiveTriggersBarChartToZabbuino.pl) (в исходном коде необходимо произвести изменение учетных данных для доступа к Zabbix API).
 
 ###Используемые команды
@@ -218,6 +219,9 @@
 ###Соединение
 
 ![Zabbuino user case 05](https://cloud.githubusercontent.com/assets/12827470/21483526/987eda8e-cb94-11e6-8d99-dd219a75ae82.png)
+
+###Прототип изделия
+![APC SmartUPS "cheap network card" prototype](https://cloud.githubusercontent.com/assets/12827470/21500947/de2befd4-cc54-11e6-8be3-afec4331c202.png)
 
 ###Примечания
 Подключение выводов RX и TX выхода UART преобразователя интерфейса RS-232 допустимо к любым свободным пинам микроконтроллера.

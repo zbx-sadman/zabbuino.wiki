@@ -221,7 +221,7 @@
 ![Zabbuino user case 05](https://cloud.githubusercontent.com/assets/12827470/21483526/987eda8e-cb94-11e6-8d99-dd219a75ae82.png)
 
 ###Прототип изделия
-![APC SmartUPS "cheap network card" prototype](https://cloud.githubusercontent.com/assets/12827470/21500947/de2befd4-cc54-11e6-8be3-afec4331c202.png)
+![APC SmartUPS cheap network interface prototype](https://cloud.githubusercontent.com/assets/12827470/22284004/34d9f0da-e2f6-11e6-9583-fb91dff0c4e5.png)
 
 ###Примечания
 Подключение выводов RX и TX выхода UART преобразователя интерфейса RS-232 допустимо к любым свободным пинам микроконтроллера.

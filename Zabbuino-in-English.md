@@ -1,5 +1,7 @@
 **Beware, Google translator used**
 
+Dear users, i'm sorry, but this manual is obsolete at most. Now i haven't free time to make translation from Russian manual.
+
 ####Zabbix Agent
 #####agent.ping
 Options: none.

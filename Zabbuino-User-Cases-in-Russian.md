@@ -265,7 +265,7 @@
 ![Admin's Magic Ball proportional indication](https://user-images.githubusercontent.com/12827470/28516857-44462306-706b-11e7-81dc-aa853fdf8411.jpg)
 
 Режим "отображение цвета активного триггера с наибольшей важностью"
-![Admin's Magic Ball max severity indication](https://user-images.githubusercontent.com/12827470/28516860-45dc6a9a-706b-11e7-8207-fca9488dc5af.jpg)
+![Admin's Magic Ball max severity indication](https://user-images.githubusercontent.com/12827470/28531165-a8055cee-709e-11e7-9005-62d4eb976053.jpg)
 
 ### Примечания
 Прошивка микроконтроллера производится через порт UART при помощи, например, [USB to UART converter](https://www.google.ru/search?q=usb+uart+converter

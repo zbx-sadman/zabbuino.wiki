@@ -253,9 +253,10 @@
 | RGB LED ring                          | WS2812/2811 LED ring  |       1pcs    | A3 (17) pin        |
 | State LED                             | 3mm Red LED           |       1pcs    | D9 pin             |
 | R1 (State LED's resistor)             | 1K ohm                |       1pcs    |                    |
+| R2 (data pin protection resistor)     | 220 ohm               |       1pcs    |                    |
 
 ### Соединение
-![Zabbuino user case 06](https://user-images.githubusercontent.com/12827470/28530460-96d9e568-709c-11e7-98b6-c8a9c27c9f47.png)
+![Zabbuino user case 06](ttps://user-images.githubusercontent.com/12827470/28533329-5856992c-70a5-11e7-8860-4af6058f29eb.png)
 
 ### Прототип изделия
 ![Admin's Magic Ball top](https://user-images.githubusercontent.com/12827470/28516846-3f2efe2e-706b-11e7-92fa-dec539b2b646.jpg)

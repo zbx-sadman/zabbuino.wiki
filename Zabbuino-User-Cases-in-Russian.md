@@ -226,7 +226,7 @@
 ### Примечания
 Подключение выводов RX и TX выхода UART преобразователя интерфейса RS-232 допустимо к любым свободным пинам микроконтроллера.
 
-Блок бесперебойного питания APC SmartUPS должен подключаться к преобразователю интерфейса RS-232 через фирменный кабель или его аналог по причине нестандартной разводки. Кабели со стандартной разводкой работать не будут.
+Блок бесперебойного питания APC SmartUPS должен подключаться к преобразователю интерфейса RS-232 через фирменный кабель или его аналог по причине нестандартной разводки. Иные кабели работать не будут.
 
 Описание команд доступно на странице [networkupstools - APC’s smart protocol] http://networkupstools.org/protocols/apcsmart.html).
 
@@ -255,7 +255,7 @@
 | R1 (State LED's resistor)             | 1K ohm                |       1pcs    |                    |
 
 ### Соединение
-
+![Zabbuino user case 06](https://user-images.githubusercontent.com/12827470/28530460-96d9e568-709c-11e7-98b6-c8a9c27c9f47.png)
 
 ### Прототип изделия
 ![Admin's Magic Ball top](https://user-images.githubusercontent.com/12827470/28516846-3f2efe2e-706b-11e7-92fa-dec539b2b646.jpg)
@@ -268,6 +268,10 @@
 ![Admin's Magic Ball max severity indication](https://user-images.githubusercontent.com/12827470/28516860-45dc6a9a-706b-11e7-8207-fca9488dc5af.jpg)
 
 ### Примечания
+Прошивка микроконтроллера производится через порт UART при помощи, например, [USB to UART converter](https://www.google.ru/search?q=usb+uart+converter
+
+Стабилизатор на базе XL6009 не является обязательной частью схемы. 
+
 Режим работы светодиодной сборки может быть установлен, например, с помощью периодически запускаемого через _cron_ сценария на языке Perl [colorizeMagicBall.pl](https://raw.githubusercontent.com/zbx-sadman/Zabbuino/master/examples/colorizeMagicBall.pl) (в исходном коде необходимо произвести изменение учетных данных для доступа к Zabbix API).
 
 Подключение светодиодной сборки на базе WS2812/WS2811 допустимо к любому свободному пину микроконтроллера, переключаемому в цифровой режим.

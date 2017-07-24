@@ -260,7 +260,11 @@
 ### Прототип изделия
 ![Admin's Magic Ball top](https://user-images.githubusercontent.com/12827470/28516846-3f2efe2e-706b-11e7-92fa-dec539b2b646.jpg)
 ![Admin's Magic Ball bottom](https://user-images.githubusercontent.com/12827470/28516852-41d2fa0e-706b-11e7-8eb0-d706924edfec.jpg)
+
+Режим "пропорциональное отображение цветов активных триггеров"
 ![Admin's Magic Ball proportional indication](https://user-images.githubusercontent.com/12827470/28516857-44462306-706b-11e7-81dc-aa853fdf8411.jpg)
+
+Режим "отображение цвета активного триггера с наибольшей важностью"
 ![Admin's Magic Ball max severity indication](https://user-images.githubusercontent.com/12827470/28516860-45dc6a9a-706b-11e7-8207-fca9488dc5af.jpg)
 
 ### Примечания

@@ -6,7 +6,8 @@
 - Событийный оповещатель №1;
 - Событийный оповещатель №2;
 - Мониторинг сада на подоконнике;
-- "Сетевая карта" для APC SmartUPS.
+- "Сетевая карта" для APC SmartUPS;
+- "Магический шар" сетевого администратора.
 
 **Внимание**. Схемы сборок, приведенные в сценариях использования не являются законченным и абсолютно безошибочными. Однако, они могут быть легко проверены и откорректированы перед включением собранного устройства, так как в них применены типовые компоненты.
 
@@ -42,7 +43,7 @@
 
 **Внимание**, существуют модули с датчиком BH1750 без обязательных для шины I2C подтягивающих резисторов и понижающего стабилизатора напряжения. Применение таких модулей требует изменения схемы подключения.
 
-Вывод информации на табло может быть произведен, например, с помощью периодически запускаемого через _cron_ сценария perl [sendTriggersReportToZabbuinosLCD.pl](https://raw.githubusercontent.com/zbx-sadman/Zabbuino/master/examples/sendTriggersReportToZabbuinosLCD.pl) (необходимо в исходном коде произвести изменение учетных данных для доступа к Zabbix API).
+Вывод информации на табло может быть произведен, например, с помощью периодически запускаемого через _cron_ сценария perl [sendTriggersReportToZabbuinosLCD.pl](https://raw.githubusercontent.com/zbx-sadman/Zabbuino/master/examples/sendTriggersReportToZabbuinosLCD.pl) (в исходном коде необходимо произвести изменение учетных данных для доступа к Zabbix API).
 
 ![Triggers report on Zabbuino's LCD](https://cloud.githubusercontent.com/assets/12827470/16979153/3b442d1e-4e68-11e6-8681-cce214790d00.jpg)
 
@@ -243,3 +244,32 @@
 
      zabbix_get -s 192.168.0.1 -k "ups.apcsmart[16,17,0x5A]"
 
+## "Магический шар" сетевого администратора
+### Необходимое оборудование
+|          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения к микроконтроллеру |
+|---------------------------------------|-----------------------|-------------- |--------------------|
+| MCU                                   | Arduino Mini Pro (328)|       1pcs    |                    |
+| Network module                        | ENC28J60 / W5100      |       1pcs    | MISO, MOSI, SCK, SS pins |
+| RGB LED ring                          | WS2812/2811 LED ring  |       1pcs    | A3 (17) pin        |
+| State LED                             | 3mm Red LED           |       1pcs    | D9 pin             |
+| R1 (State LED's resistor)             | 1K ohm                |       1pcs    |                    |
+
+### Соединение
+
+
+### Прототип изделия
+![Admin's Magic Ball top](https://user-images.githubusercontent.com/12827470/28516846-3f2efe2e-706b-11e7-92fa-dec539b2b646.jpg)
+![Admin's Magic Ball bottom](https://user-images.githubusercontent.com/12827470/28516852-41d2fa0e-706b-11e7-8eb0-d706924edfec.jpg)
+![Admin's Magic Ball proportional indication](https://user-images.githubusercontent.com/12827470/28516857-44462306-706b-11e7-81dc-aa853fdf8411.jpg)
+![Admin's Magic Ball max severity indication](https://user-images.githubusercontent.com/12827470/28516860-45dc6a9a-706b-11e7-8207-fca9488dc5af.jpg)
+
+### Примечания
+Режим работы светодиодной сборки может быть установлен, например, с помощью периодически запускаемого через _cron_ сценария на языке Perl [colorizeMagicBall.pl](https://raw.githubusercontent.com/zbx-sadman/Zabbuino/master/examples/colorizeMagicBall.pl) (в исходном коде необходимо произвести изменение учетных данных для доступа к Zabbix API).
+
+Подключение светодиодной сборки на базе WS2812/WS2811 допустимо к любым свободным пинам микроконтроллера, переключаемым в цифровой режим.
+
+### Используемые команды
+
+Переключить светодиоды в режим отображения разных цветов
+
+     zabbix_get -s 192.168.0.1 -k "ws2812.sendraw[17,0x00FF00 001100 0000FF 000011 FF0000 110000 003333 330033]"

@@ -245,6 +245,9 @@
      zabbix_get -s 192.168.0.1 -k "ups.apcsmart[16,17,0x5A]"
 
 ## "Магический шар" сетевого администратора
+
+Этот артефакт позволит вам быть в курсе о состоянии активных триггеров в Zabbix.
+
 ### Необходимое оборудование
 |          Деталь                       |     Модель/номинал    |   Количество  | Точка подключения к микроконтроллеру |
 |---------------------------------------|-----------------------|-------------- |--------------------|
@@ -256,7 +259,7 @@
 | R2 (data pin protection resistor)     | 220 ohm               |       1pcs    |                    |
 
 ### Соединение
-![Zabbuino user case 06](ttps://user-images.githubusercontent.com/12827470/28533329-5856992c-70a5-11e7-8860-4af6058f29eb.png)
+![Zabbuino user case 06](https://user-images.githubusercontent.com/12827470/28533329-5856992c-70a5-11e7-8860-4af6058f29eb.png)
 
 ### Прототип изделия
 ![Admin's Magic Ball top](https://user-images.githubusercontent.com/12827470/28516846-3f2efe2e-706b-11e7-92fa-dec539b2b646.jpg)
@@ -266,7 +269,7 @@
 ![Admin's Magic Ball proportional indication](https://user-images.githubusercontent.com/12827470/28516857-44462306-706b-11e7-81dc-aa853fdf8411.jpg)
 
 Режим "отображение цвета активного триггера с наибольшей важностью"
-![Admin's Magic Ball max severity indication](https://user-images.githubusercontent.com/12827470/28531165-a8055cee-709e-11e7-9005-62d4eb976053.jpg)
+![Admin's Magic Ball max severity indication](https://user-images.githubusercontent.com/12827470/28533453-d1900a94-70a5-11e7-8ad1-52e578d41f0f.jpg)
 
 ### Примечания
 Прошивка микроконтроллера производится через порт UART при помощи, например, [USB to UART converter](https://www.google.ru/search?q=usb+uart+converter

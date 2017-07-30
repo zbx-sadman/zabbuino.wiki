@@ -272,7 +272,7 @@
 ![Admin's Magic Ball max severity indication](https://user-images.githubusercontent.com/12827470/28533453-d1900a94-70a5-11e7-8ad1-52e578d41f0f.jpg)
 
 ### Примечания
-Прошивка микроконтроллера производится через порт UART при помощи, например, [USB to UART converter](https://www.google.ru/search?q=usb+uart+converter
+Прошивка микроконтроллера производится через порт UART при помощи, например, [USB to UART converter](https://www.google.ru/search?q=usb+uart+converter)
 
 Стабилизатор на базе XL6009 не является обязательной частью схемы. 
 

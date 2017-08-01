@@ -112,7 +112,7 @@ Zabbuino - это прошивка, превращающая Arduino в устр
 - _NET\_DEFAULT\_IP\_ADDRESS_ - IP-адрес;
 - _NET\_DEFAULT\_NETMASK_ - маски сети;
 - _NET\_DEFAULT\_GATEWAY_ - адреса маршрутизатора;
-- _ZBX\_AGENT\_DEFAULT\_HOSTNAME_ , _ZBX\_AGENT\_DEFAULT\_DOMAIN - сетевого имени и имени домена Zabbuino;
+- _ZBX\_AGENT\_DEFAULT\_HOSTNAME_ , _ZBX\_AGENT\_DEFAULT\_DOMAIN_ - сетевого имени и имени домена Zabbuino;
 - Параметров инициализации пинов Arduino в массивах _port\_protect_, _port\_mode_, _port\_pullup_.
 
 В момент включения микроконтроллера, его пины будут находится в состоянии, которое, возможно, не подойдет для решения поставленной перед Zabbuino задачи. Для того, чтобы перевести их в необходимый режим (INPUT/OUTPUT) и состояние (HIGH/LOW), возможно придется изменить настройки пинов, хранящиеся в массивах _port\_mode_, _port\_pullup_ файла _src\tune.h_. 

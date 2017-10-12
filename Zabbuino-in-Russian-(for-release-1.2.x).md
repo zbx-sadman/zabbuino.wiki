@@ -1175,7 +1175,7 @@ Zabbuino - это прошивка, превращающая Arduino в устр
 
 Примеры:
 
-    zabbix_get -s 192.168.0.1 -k "PCF8574.LCDPrint[18,19,0x20,1,2002,"\x06\x01\x0FHello\n\tJust \"testing\""]"
+    zabbix_get -s 192.168.0.1 -k 'PCF8574.LCDPrint[18,19,0x20,1,2002,"\x06\x01\x0FHello\n\tJust \"testing\""]'
     1
     \x06                  \x01             \x0F            Hello   \n              \t         Just \" testing  \"
     вывод слева направо   очистка экрана   Мигающий блок   Hello   перевод строки  табуляция  Just "  testing  "  

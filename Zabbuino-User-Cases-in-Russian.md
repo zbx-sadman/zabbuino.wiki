@@ -35,7 +35,7 @@
 ### Соединение
 
 ![Zabbuino user case 01](https://cloud.githubusercontent.com/assets/12827470/16946929/beef09fe-4db4-11e6-9a37-2a793beef285.png)
-
+[Увеличить](https://cloud.githubusercontent.com/assets/12827470/16946929/beef09fe-4db4-11e6-9a37-2a793beef285.png)
 ### Примечания
 
 Обратите внимание на то, что в данном случае рекомендовано использование для Arduino Nano загрузчика Optiboot. В противном случае прошивка может оказаться слишком большой для загрузки в микроконтроллер.
@@ -107,7 +107,7 @@
 ### Соединение
 
 ![Zabbuino user case 02](https://cloud.githubusercontent.com/assets/12827470/17017028/5512ab3a-4f3a-11e6-89db-cb830c065e0a.png)
-
+[Увеличить](https://cloud.githubusercontent.com/assets/12827470/17017028/5512ab3a-4f3a-11e6-89db-cb830c065e0a.png)
 ### Примечания
 
 [написать демо-скрипт]
@@ -185,6 +185,7 @@
 
 ### Соединение
 ![Zabbuino user case 03](https://cloud.githubusercontent.com/assets/12827470/17018350/052cb5b0-4f40-11e6-820f-601d3c3a2920.png)
+[Увеличить](https://cloud.githubusercontent.com/assets/12827470/17018350/052cb5b0-4f40-11e6-820f-601d3c3a2920.png)
 
 ### Примечания
 Погружаемые контактные щупы массово продаваемые на площадках Aliexpress, Dealextreme, Taobao и т.п. не имеют защитного покрытия и быстро выходят из строя. Для долговременных проектов стоит обратить внимание на щупы с покрытием из иммерсионного золота, например - [SparkFun Soil Moisture Sensor](https://www.sparkfun.com/products/13322).
@@ -220,6 +221,7 @@
 ### Соединение
 
 ![Zabbuino user case 04](https://cloud.githubusercontent.com/assets/12827470/21483526/987eda8e-cb94-11e6-8d99-dd219a75ae82.png)
+[Увеличить](https://cloud.githubusercontent.com/assets/12827470/21483526/987eda8e-cb94-11e6-8d99-dd219a75ae82.png)
 
 ### Прототип изделия
 ![APC SmartUPS cheap network interface prototype](https://cloud.githubusercontent.com/assets/12827470/22284004/34d9f0da-e2f6-11e6-9583-fb91dff0c4e5.png)
@@ -261,7 +263,7 @@
 
 ### Соединение
 ![Zabbuino user case 05](https://user-images.githubusercontent.com/12827470/28533329-5856992c-70a5-11e7-8860-4af6058f29eb.png)
-
+[Увеличить](https://user-images.githubusercontent.com/12827470/28533329-5856992c-70a5-11e7-8860-4af6058f29eb.png)
 ### Прототип изделия
 ![Admin's Magic Ball top](https://user-images.githubusercontent.com/12827470/28516846-3f2efe2e-706b-11e7-92fa-dec539b2b646.jpg)
 ![Admin's Magic Ball bottom](https://user-images.githubusercontent.com/12827470/28516852-41d2fa0e-706b-11e7-8eb0-d706924edfec.jpg)
@@ -312,7 +314,9 @@
 
 ### Соединение
 
-[Zabbuino user case 06](![Zabbuino user case 06](https://user-images.githubusercontent.com/12827470/31719782-3aa37808-b41d-11e7-90ea-b4470d3d0a00.png))
+![Zabbuino user case 06](https://user-images.githubusercontent.com/12827470/31719782-3aa37808-b41d-11e7-90ea-b4470d3d0a00.png)
+
+[Увеличить](https://user-images.githubusercontent.com/12827470/31719782-3aa37808-b41d-11e7-90ea-b4470d3d0a00.png)
 
 ### Прототип изделия
 [фотографии будут позже]

@@ -219,7 +219,7 @@
 
 ### Соединение
 
-![Zabbuino user case 05](https://cloud.githubusercontent.com/assets/12827470/21483526/987eda8e-cb94-11e6-8d99-dd219a75ae82.png)
+![Zabbuino user case 04](https://cloud.githubusercontent.com/assets/12827470/21483526/987eda8e-cb94-11e6-8d99-dd219a75ae82.png)
 
 ### Прототип изделия
 ![APC SmartUPS cheap network interface prototype](https://cloud.githubusercontent.com/assets/12827470/22284004/34d9f0da-e2f6-11e6-9583-fb91dff0c4e5.png)
@@ -260,7 +260,7 @@
 | R2 (data pin protection resistor)     | 220 ohm               |       1pcs    |                    |
 
 ### Соединение
-![Zabbuino user case 06](https://user-images.githubusercontent.com/12827470/28533329-5856992c-70a5-11e7-8860-4af6058f29eb.png)
+![Zabbuino user case 05](https://user-images.githubusercontent.com/12827470/28533329-5856992c-70a5-11e7-8860-4af6058f29eb.png)
 
 ### Прототип изделия
 ![Admin's Magic Ball top](https://user-images.githubusercontent.com/12827470/28516846-3f2efe2e-706b-11e7-92fa-dec539b2b646.jpg)
@@ -312,7 +312,7 @@
 
 ### Соединение
 
-![zabbuino_user_cases_06_bb](https://user-images.githubusercontent.com/12827470/31719782-3aa37808-b41d-11e7-90ea-b4470d3d0a00.png)
+[Zabbuino user case 06](![Zabbuino user case 06](https://user-images.githubusercontent.com/12827470/31719782-3aa37808-b41d-11e7-90ea-b4470d3d0a00.png))
 
 ### Прототип изделия
 [фотографии будут позже]

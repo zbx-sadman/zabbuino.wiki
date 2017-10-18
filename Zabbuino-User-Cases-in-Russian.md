@@ -314,9 +314,9 @@
 
 ### Соединение
 
-![Zabbuino user case 06](https://user-images.githubusercontent.com/12827470/31719782-3aa37808-b41d-11e7-90ea-b4470d3d0a00.png)
+![Zabbuino user case 06](https://user-images.githubusercontent.com/12827470/31720755-21e8a9a2-b420-11e7-95c0-1f5f6c6c739b.png)
 
-[Увеличить](https://user-images.githubusercontent.com/12827470/31719782-3aa37808-b41d-11e7-90ea-b4470d3d0a00.png)
+[Увеличить](https://user-images.githubusercontent.com/12827470/31720755-21e8a9a2-b420-11e7-95c0-1f5f6c6c739b.png)
 
 ### Прототип изделия
 [фотографии будут позже]

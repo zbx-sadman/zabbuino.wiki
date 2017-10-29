@@ -306,11 +306,14 @@
 | LCD                                   | 2004                  |       1pcs    |                    |
 | I2C expander for LCD                  | PCF8574-based         |       1pcs    | D4, D5 (SoftTWI bus) |
 | Pressure sensor                       | BMP280                |       1pcs    | D4, D5 (SoftTWI bus) |
-| Info LED                              | WS2812/2811 LED       |       1pcs    | A3 (17) pin        |
+| Info LED                              | WS2812/2811 LED module|       1pcs    | A3 (17) pin        |
 | State LED                             | 3mm Red LED           |       1pcs    | D9 pin             |
 | Co2 sensor                            | MH-Z14 / MH-Z19       |       1pcs    | D2 (PWM connection used) |
 | R1, R2, R3, R5                        | 300 - 470 Ohm         |       4pcs    |                    |
 | R4, R6                                | 4.7 - 5.1 kOhm        |       2pcs    |                    |
+| IC2                                   | AMS1117               |       1pcs    |                    |
+| С1                                    | 100uF x 25V           |       1pcs    |                    |
+| C2                                    | 47uF x 16V            |       1pcs    |                    |
 
 ### Соединение
 
@@ -319,7 +322,13 @@
 [Увеличить](https://user-images.githubusercontent.com/12827470/31720755-21e8a9a2-b420-11e7-95c0-1f5f6c6c739b.png)
 
 ### Прототип изделия
-[фотографии будут позже]
+![Zabbix environment monitoring station & informer front](https://user-images.githubusercontent.com/12827470/32143842-168ebeda-bcc1-11e7-93cd-ab2f3f5a02d4.jpg)
+![Zabbix environment monitoring station & informer inside 01](https://user-images.githubusercontent.com/12827470/32143838-11610a58-bcc1-11e7-9c56-e83d39c44f35.jpg)
+![Zabbix environment monitoring station & informer inside 02](https://user-images.githubusercontent.com/12827470/32143846-1b5915e6-bcc1-11e7-9352-d85c907f5941.jpg)
+
+[Стартовый экран №1](https://user-images.githubusercontent.com/12827470/32143884-a7b18bd6-bcc1-11e7-90d9-32d4687808e2.jpg)
+
+[Стартовый экран №2](https://user-images.githubusercontent.com/12827470/32143885-a8ef2292-bcc1-11e7-8902-703e804feea6.jpg)
 
 ### Примечания
 Прошивка микроконтроллера производится через порт UART при помощи, например, [USB to UART converter](https://www.google.ru/search?q=usb+uart+converter). Для получения полной заявленной функциональности рекомендовано использование для платы Arduino загрузчика Optiboot. В противном случае процесс загрузки может прерваться с ошибкой по причине избыточного размера прошивки.

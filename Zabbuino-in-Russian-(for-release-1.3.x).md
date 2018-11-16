@@ -61,6 +61,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
   - Освещенности - BH1750, MAX44009, TSL2561;
   - Цвета - ADPS-9960;
   - Ультрафиолетового излучения - VEML6070;
+  - Качества воздуха - PMS-A003 / PMS-XXXX.
   - Расстояния - HC-SR04;
   - Параметров электрической цепи - INA219;
   - Вибрации/наклона - SW-520D и аналогичные;
@@ -221,6 +222,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
 | _FEATURE\_PULSE\_ENABLE_                | _pulse_               |   |
 | _FEATURE\_PZEM004\_ENABLE_              | _PZEM004.voltage_, _PZEM004.current_, _PZEM004.power_, _PZEM004.energy_, _PZEM004.setaddr_ | Поддержка устройства Peacefair PZEM-004 energy meter |
 | _FEATURE\_UPS\_APCSMART\_ENABLE_        | _UPS.APCSmart_        | Поддержка блоков бесперебойного питания APC Smart |
+| _FEATURE\_UPS\_MEGATEC\_ENABLE_        | _UPS.Megatec_         | Поддержка блоков бесперебойного питания, работающих по протоколу Megatec |
 | _FEATURE\_AREF\_ENABLE_                 |                       | Использования пина AREF и связанных с ним действий. **Будьте внимательны** - необдуманные действия с пином AREF могут привести к повреждению микроконтроллера |
 | _FEATURE\_WATCHDOG\_ENABLE_             |                       | Поддержка таймера аварийной перезагрузки. **Будьте осторожны** - не все загрузчики Arduino корректно работают с данным таймером. В ряде случаев вероятна потеря возможности легкой замены прошивки микроконтроллера ([can't upload sketch - led13 blinking rapidly](http://forum.arduino.cc/index.php?topic=26864.15)) |
 | _FEATURE\_EEPROM\_ENABLE_               | _set.hostname_, _set.network_, _set.password_, _set.sysprotect_, _set.localtime_ | Хранение настроек Zabbuino в EEPROM |
@@ -1406,6 +1408,26 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      zabbix_get -s 192.168.0.1 -k "ups.apcsmart[2,3,0x6E]"
      AS0607112014
      **возвращается серийный номер APC SmartUPS**
+
+##### ups.megatec[rxPin, txPin, command, fieldNumber]
+- _rxPin_ - цифровое обозначение пина (входа) приема данных;
+- _txPin_ - цифровое обозначение пина (выхода) передачи данных;
+- _command_ - команда протокола Megatec;
+- _fieldNumber_ - номер поля, в ответе UPS, которое должно быть возвращено пользователю;
+
+Действие: на подключенный блок бесперебойного питания по протоколу Megatec отправляется запрос или команда.
+
+Возвращаемое значение: возвращается значение метрики из поля _fieldNumber_ ответа, возвращенного UPS. В случае возникновения ошибки приемо-передачи - ее код, заданный в макро-определении _MSG\_DEVICE\_ERROR\_TIMEOUT_.
+
+Примечание: взаимодействие с устройствами, работающими по шине UART, реализовано с помощью технологии SoftSerial, в связи с чем _rxPin_ / _txPin_ не обязательно должны быть отнесены к аппаратному UART Arduino.
+
+Примечание: блок бесперебойного питания должен быть подключен к Arduino через соответствующий преобразователь уровней сигналов, такой, как, например, MAX232.
+
+Примечание: команды протокола Megatec могут быть найдены на странице [networkupstools - Megatec Protocol information](http://networkupstools.org/protocols/megatec.html). Допускается использование шестнадцатеричной формы (с префиксом _0x_) для параметра _command_. 
+
+     zabbix_get -s 192.168.0.1 -k "ups.megatec[2,3,Q1,0]"
+     208.4
+     **возвращается значение поля I/P voltage из ответа на команду Q1**
  
 ##### pzem004.voltage[rxPin, txPin, address]
 ##### pzem004.current[rxPin, txPin, address]

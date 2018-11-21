@@ -1542,12 +1542,12 @@ Zabbuino не имеет никаких отличий от стандартно
 ```
 #!/bin/bash
 # Получаем температуру с датчика DHT22, подключенного к пину D6
-BEDROOM_HUMIDITY = `echo "DHT.Humidity[6,22]" | nc 192.168.0.1 10050`
+BEDROOM_HUMIDITY = `echo "DHT.Humidity[6,22]" | nc -w 2 192.168.0.1 10050 | tr -d '\r\n'`
 # Интервал между запросами к DHT не должен быть короче, чем 1-2 сек. 
 # Поэтому между двумя запросами к DHT опросим сенсор освещения
-BEDROOM_LIGHT = `echo "BH1750.light[4,5,0x23,0x10]" | nc 192.168.0.1 10050`
+BEDROOM_LIGHT = `echo "BH1750.light[4,5,0x23,0x10]" | nc -w 2 192.168.0.1 10050 | tr -d '\r\n'`
 # Получаем температуру с DHT22
-BEDROOM_TEMPERATURE = `echo "DHT.Temperature[6,22]" | nc 192.168.0.1 10050`
+BEDROOM_TEMPERATURE = `echo "DHT.Temperature[6,22]" | nc -w 2 192.168.0.1 10050 | tr -d '\r\n'`
 # Запись значений в базу данных
 rrdtool update stat_bedroom.rrd N:${BEDROOM_HUMIDITY}:${BEDROOM_TEMPERATURE}:${BEDROOM_LIGHT}
 ```

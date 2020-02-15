@@ -179,11 +179,6 @@ Zabbuino - это прошивка, превращающая плату Arduino 
 
 Для подключения или отключения блоков тех или иных функций достаточно раскомментировать или закомментировать в файле _cfg\_basic.h_ следующие определения:
 
-| _FEATURE\_SYSTEM\_RTC\_ENABLE_          | _set.localtime_, _system.localtime_ | Использование I2C часов реального времени DS3231 для системных нужд |
-
-| _FEATURE\_NETWORK\_MONITORING_          |                       | Контроль работоспособности сетевого модуля и его реинициализация при обнаружении проблемы |
-
-
 |          Макроопределение               | Активируемые команды  |      Описание функционала    |
 |-----------------------------------------|-----------------------|------------------------------|
 | _FEATURE\_NET\_DHCP\_ENABLE_            |                       | Поддержка протокола DHCP | 
@@ -290,7 +285,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
 
 Текущее состояние Zabbuino возможно определить по индикатору состояния устройства, подключаемому по умолчанию к пину D9:
 - Включен на время выполнения команды;
-- Ритмично мигает с частотой 2Гц при отсутствии входящих команд на протяжении 60 сек. Это может свидетельствовать о потере связи или "зависании" сетевого модуля. Предельное время ожидания самокоррекции ошибки может быть задано в файле _src/cfg_\tune.h_, константа _constNetIdleTimeout_;
+- Ритмично мигает с частотой 2Гц при отсутствии входящих команд на протяжении 60 сек. Это может свидетельствовать о потере связи или "зависании" сетевого модуля. Предельное время ожидания самокоррекции ошибки может быть задано в файле _src/cfg\_tune.h_, константа _constNetIdleTimeout_;
 - Мигает в режиме ~150ms вкл, ~850ms выкл при обнаружении проблем с получением/обновлением адреса по DHCP;
 - Ритмично мигает с частотой 20Гц после записи в EEPROM настроек по умолчанию.
 
@@ -918,7 +913,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
 
 Единица измерения: градус Цельсия.
 
-Примечание: Значение -135 выдается при возникновении ошибки соединения с датчиком, а -134 - в случае приема неверных данных (ошибка контрольной суммы). Другие коды ошибок можно найти в файле _src/cfg_\tune.h_ (_#define MSG\_DEVICE\_ERROR ..._). Если модель датчика не указана или указана неверно, то расчет температуры производится по формуле, применяемой для DHT22. Команда самостоятельно устанавливает режим работы (INPUT/OUTPUT) пина. 
+Примечание: Значение -135 выдается при возникновении ошибки соединения с датчиком, а -134 - в случае приема неверных данных (ошибка контрольной суммы). Другие коды ошибок можно найти в файле _src/cfg\_tune.h_ (_#define MSG\_DEVICE\_ERROR ..._). Если модель датчика не указана или указана неверно, то расчет температуры производится по формуле, применяемой для DHT22. Команда самостоятельно устанавливает режим работы (INPUT/OUTPUT) пина. 
 
 Примечание: В силу специфики работы датчиков DHT/AM производится задержка при обнаружении уровня LOW на _pin_: для DHT21/AM2301 - 2 сек, для остальных - 1 сек. Избежать задержки перед первым, после включения устройства, опросом позволяет предварительная установка _pin_ в режим OUTPUT+HIGH при помощи массивов _port\_mode_, _port\_pullup_ (src/cfg\_tune.h_).
 
@@ -1015,7 +1010,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      zabbix_get -s 192.168.0.1 -k "BMP.Temperature[18,19,0x77]"
      24.6
 
-#### BMP.Pressure[sdaPin, sclPin, i2cAddress, overSampling, filterCoef]
+##### BMP.Pressure[sdaPin, sclPin, i2cAddress, overSampling, filterCoef]
 Параметры: 
 - _sdaPin_ - цифровое обозначение пина SDA шины I2C;
 - _sclPin_ - цифровое обозначение пина SCL шины I2C;
@@ -1032,7 +1027,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      zabbix_get -s 192.168.0.1 -k "BMP.Pressure[18,19,0x77,3]"
      99478
 
-#### BME.Humidity[sdaPin, sclPin, i2cAddress, overSampling, filterCoef]
+##### BME.Humidity[sdaPin, sclPin, i2cAddress, overSampling, filterCoef]
 Параметры: 
 - _sdaPin_ - цифровое обозначение пина SDA шины I2C;
 - _sclPin_ - цифровое обозначение пина SCL шины I2C;
@@ -1093,7 +1088,6 @@ Zabbuino - это прошивка, превращающая плату Arduino 
 
 Возвращаемое значение: JSON-объект, содержаший значения Environment PM Concentration и Paricles Quantity для каждого канала измерения (0.3..10um), а так же статус датчика. В случае возникновения ошибки приемо-передачи - ее код, заданный в макро-определении _MSG\_DEVICE\_ERROR\_TIMEOUT_. При несовпадении контрольной суммы - код, заданный в _MSG\_DEVICE\_ERROR\_CHECKSUM_.
 
-
 Примечание: при работе в "активном режиме" датчик PM2012 самостоятельно и периодически отсылает данные по UART, поэтому подключение только выхода TX датчика на _rxPin_ является достаточным для получения значений метрик.
 
 Примечание: взаимодействие с устройствами, работающими по шине UART, реализовано с помощью технологии SoftSerial, в связи с чем _rxPin_ / _txPin_ не обязательно должны быть отнесены к аппаратному UART Arduino.
@@ -1109,7 +1103,6 @@ Zabbuino - это прошивка, превращающая плату Arduino 
 - _i2cAddress_ - оционально. I2C адрес устройства.
 
 Возвращаемое значение: JSON-объект, содержаший значения Environment PM Concentration и Paricles Quantity для каждого канала измерения (0.3..10um), а так же статус датчика. В случае возникновения ошибки приемо-передачи - ее код, заданный в макро-определении _MSG\_DEVICE\_ERROR\_TIMEOUT_. При несовпадении контрольной суммы - код, заданный в _MSG\_DEVICE\_ERROR\_CHECKSUM_.
-
 
 Примечание: взаимодействие с устройствами, работающими по шине I2C, реализовано с помощью технологии SoftwareWire, в связи с чем _sdaPin_ / _sclPin_ не обязательно должны быть отнесены к аппаратному I2C интерфейсу Arduino.
 
@@ -1213,7 +1206,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      zabbix_get -s 192.168.0.1 -k "ZE08.CH2O[2,3]"
      
 
-#### BH1750.light[sdaPin, sclPin, i2cAddress]
+##### BH1750.light[sdaPin, sclPin, i2cAddress]
 Параметры: 
 - _sdaPin_ - цифровое обозначение пина SDA шины I2C;
 - _sclPin_ - цифровое обозначение пина SCL шины I2C;
@@ -1230,7 +1223,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      zabbix_get -s 192.168.0.1 -k "BH1750.light[18,19,0x23]"
      5932
 
-#### MAX44009.light[sdaPin, sclPin, i2cAddress, mode, integrationTime]
+##### MAX44009.light[sdaPin, sclPin, i2cAddress, mode, integrationTime]
 Параметры: 
 - _sdaPin_ - цифровое обозначение пина SDA шины I2C;
 - _sclPin_ - цифровое обозначение пина SCL шины I2C;
@@ -1249,7 +1242,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      zabbix_get -s 192.168.0.1 -k "MAX44009.light[18,19,0x4A]"
      398
 
-#### TSL2561.light[sdaPin, sclPin, i2cAddress, integrationTime, gain]
+##### TSL2561.light[sdaPin, sclPin, i2cAddress, integrationTime, gain]
 Параметры: 
 - _sdaPin_ - цифровое обозначение пина SDA шины I2C;
 - _sclPin_ - цифровое обозначение пина SCL шины I2C;
@@ -1268,7 +1261,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      zabbix_get -s 192.168.0.1 -k "TSL2561.light[18,19,0x39,402,1]"
      457
 
-#### VEML6070.uva[sdaPin, sclPin, integrationTime, rSet]
+##### VEML6070.uva[sdaPin, sclPin, integrationTime, rSet]
 Параметры: 
 - _sdaPin_ - цифровое обозначение пина SDA шины I2C;
 - _sclPin_ - цифровое обозначение пина SCL шины I2C;
@@ -1286,7 +1279,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      zabbix_get -s 192.168.0.1 -k "VEML6070.uva[18,19,1,360]"
      3
 
-#### VEML6070.uvi[sdaPin, sclPin, integrationTime, rSet]
+##### VEML6070.uvi[sdaPin, sclPin, integrationTime, rSet]
 Параметры: 
 - _sdaPin_ - цифровое обозначение пина SDA шины I2C;
 - _sclPin_ - цифровое обозначение пина SCL шины I2C;
@@ -1302,10 +1295,10 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      zabbix_get -s 192.168.0.1 -k "VEML6070.uvi[18,19,1,360]"
      1
 
-#### ADPS9960.ambient[sdaPin, sclPin, i2cAddress, integrationTime, gain]
-#### ADPS9960.red[sdaPin, sclPin, i2cAddress, integrationTime, gain]
-#### ADPS9960.green[sdaPin, sclPin, i2cAddress, integrationTime, gain]
-#### ADPS9960.blue[sdaPin, sclPin, i2cAddress, integrationTime, gain]
+##### ADPS9960.ambient[sdaPin, sclPin, i2cAddress, integrationTime, gain]
+##### ADPS9960.red[sdaPin, sclPin, i2cAddress, integrationTime, gain]
+##### ADPS9960.green[sdaPin, sclPin, i2cAddress, integrationTime, gain]
+##### ADPS9960.blue[sdaPin, sclPin, i2cAddress, integrationTime, gain]
 Параметры: 
 - _sdaPin_ - цифровое обозначение пина SDA шины I2C;
 - _sclPin_ - цифровое обозначение пина SCL шины I2C;
@@ -1327,9 +1320,9 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      781
 
 
-#### INA219.BusVoltage[sdaPin, sclPin, i2cAddress, voltageRange, maxCurrent]
-#### INA219.Current[sdaPin, sclPin, i2cAddress, voltageRange, maxCurrent]
-#### INA219.Power[sdaPin, sclPin, i2cAddress, voltageRange, maxCurrent]
+##### INA219.BusVoltage[sdaPin, sclPin, i2cAddress, voltageRange, maxCurrent]
+##### INA219.Current[sdaPin, sclPin, i2cAddress, voltageRange, maxCurrent]
+##### INA219.Power[sdaPin, sclPin, i2cAddress, voltageRange, maxCurrent]
 Параметры: 
 - _sdaPin_ - цифровое обозначение пина SDA шины I2C;
 - _sclPin_ - цифровое обозначение пина SCL шины I2C;
@@ -1350,7 +1343,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      zabbix_get -s 192.168.0.1 -k "INA219.BusVoltage[18,19,0x40,16,1000]"
      4876
 
-#### extInt.count[intPin, mode]
+##### extInt.count[intPin, mode]
 Параметры: 
 - _intPin_ - цифровое обозначение пина (входа), на которое назначено (или должно быть назначено) внешнее прерывание;
 - _mode_ - режим прерывания: 0 - LOW, 1 - CHANGE, 2 - FALLING, 3 - RISING.
@@ -1366,7 +1359,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      zabbix_get -s 192.168.0.1 -k "extInt.count[2,3]"
      305
 
-#### incEnc.count[terminalAPin, terminalBPin, initialValue] 
+##### incEnc.count[terminalAPin, terminalBPin, initialValue] 
 Параметры: 
 - _terminalAPin_ - цифровое обозначение пина (входа), к которому подключен один из выходов энкодера. Этот пин должен быть связан с обработкой внешних прерываний;
 - _terminalBPin_ - цифровое обозначение пина (входа), к которому подключен второй выход энкодера. Может быть связан с любым цифровым входом микроконтроллера;
@@ -1383,7 +1376,7 @@ Zabbuino - это прошивка, превращающая плату Arduino 
      zabbix_get -s 192.168.0.1 -k "incEnc.count[2, 5, 1024]"
      999
 
-#### ultrasonic.distance[triggerPin, echoPin]
+##### ultrasonic.distance[triggerPin, echoPin]
 Параметры: 
 - _triggerPin_ - цифровое обозначение пина (выхода), к которому подключен вход _Trig_ модуля HC-SR04;
 - _echoPin_ - цифровое обозначение пина (входа), к которому подключен выход _Echo_ модуля HC-SR04.
@@ -1409,9 +1402,9 @@ Zabbuino - это прошивка, превращающая плату Arduino 
 
 Примечание: этот способ задания состояния выводов сработает на порядок быстрее, чем несколько команд _digitalWrite[]_.
 
-Примечание: количество портов для каждой модели Arduino определяется автоматически с помощью данных, находящихся в _src/cfg_\tune.h_ и на основании макросов создаваемых Arduino IDE при компиляции. Более подробно об этом написано в разделе _"Компиляция и настройка"_.
+Примечание: количество портов для каждой модели Arduino определяется автоматически с помощью данных, находящихся в _src/cfg\_tune.h_ и на основании макросов создаваемых Arduino IDE при компиляции. Более подробно об этом написано в разделе _"Компиляция и настройка"_.
 
-Примечание: команда не изменяет режим порта. Вам необходимо проделать это предварительно, изменив содержимое массива port_mode, определяемого в _src/cfg_\tune.h_.
+Примечание: команда не изменяет режим порта. Вам необходимо проделать это предварительно, изменив содержимое массива port_mode, определяемого в _src/cfg\_tune.h_.
 
      zabbix_get -s 192.168.0.1 -k "portWrite[c,21]"
      1

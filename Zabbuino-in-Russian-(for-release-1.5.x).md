@@ -1,4 +1,5 @@
 **Внимание**, данное руководство относится к Zabbuino v1.5.x.
+
 **Идёт редактирование**
 
 ## Содержание 
@@ -227,11 +228,11 @@ Zabbuino - это прошивка, превращающая плату Arduino 
 | _FEATURE\_NOVA\_FITNESS\_SDS\_ENABLE_   | _SDS.all_, _SDS.epm_  | Поддержка датчика PM2.5 iNovaFitness SDS011 |
 | _FEATURE\_WUHAN\_CUBIC\_PM\_UART\_ENABLE_ | _WCPM.UART.All_       | Поддержка датчика PM2.5 Wuhan Cubic PM2012 подключенного по шине UART |
 | _FEATURE\_WUHAN\_CUBIC\_PM\_I2C\_ENABLE_ | _WCPM.I2C.All_        | Поддержка датчика PM2.5 Wuhan Cubic PM2012 подключенного по шине I2C |
-| _FEATURE\_WINSEN_\ZE08\_CH2O\_ENABLE_   | _ZE08.CH2O_           | Поддержка датчика ZE08-CH2O |
-| _FEATURE\_WINSEN_\ZE14\_O3\_ENABLE_     | _ZE14.O3_             | Поддержка датчика ZE14-O3 (ZE25-O3, ZE27-O3) |
-| _FEATURE\_WINSEN_\ZP14\_ENABLE_         | _ZP14_                | Поддержка датчика ZP14 (ZC05) |
-| _FEATURE\_WINSEN_\ZE15\_CO\_ENABLE_     | _ZE15-CO_             | Поддержка датчика ZE15-CO |
-| _FEATURE\_WINSEN_\ZE16\_CO\_ENABLE_     | _ZE16-CO_             | Поддержка датчика ZE16-CO |
+| _FEATURE\_WINSEN\_ZE08\_CH2O\_ENABLE_   | _ZE08.CH2O_           | Поддержка датчика ZE08-CH2O |
+| _FEATURE\_WINSEN\_ZE14\_O3\_ENABLE_     | _ZE14.O3_             | Поддержка датчика ZE14-O3 (ZE25-O3, ZE27-O3) |
+| _FEATURE\_WINSEN\_ZP14\_ENABLE_         | _ZP14_                | Поддержка датчика ZP14 (ZC05) |
+| _FEATURE\_WINSEN\_ZE15\_CO\_ENABLE_     | _ZE15-CO_             | Поддержка датчика ZE15-CO |
+| _FEATURE\_WINSEN\_ZE16\_CO\_ENABLE_     | _ZE16-CO_             | Поддержка датчика ZE16-CO |
 | _FEATURE\_DHT\_ENABLE_                  | _DHT.all_, _DHT.humidity_, _DHT.temperature_ | Поддержка цифровых датчиков DHT11/21/22/33/44 и AM2301/2302/AM2320|
 | _FEATURE\_ULTRASONIC\_ENABLE_           | _ultrasonic.distance_ | Поддержка датчика расстояния HC-SR04 |
 | _FEATURE\_IR\_ENABLE_                   | _IR.send_, _IR.sendRaw_  | Симуляции пультов управления по инфракрасному каналу |
